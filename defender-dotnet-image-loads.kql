@@ -1,0 +1,6 @@
+// Defender for Endpoint: what loaded .NET 6 or 8. Events are sampled, so empty is not proof of no use.
+DeviceImageLoadEvents
+| where Timestamp > ago(30d)
+| where FolderPath matches regex @"(?i)\\dotnet\\shared\\[^\\]+\\[68]\."
+| summarize Devices=dcount(DeviceId) by InitiatingProcessFileName, InitiatingProcessFolderPath
+| sort by Devices desc
